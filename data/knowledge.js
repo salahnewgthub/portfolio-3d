@@ -45,6 +45,10 @@ export const knowledgeDocuments = [
   },
   {
     title: 'Contact links',
-    text: 'GitHub: https://github.com/salahnewgthub. LinkedIn: https://www.linkedin.com/in/salahuddin-muhammad. WhatsApp: https://wa.me/923222820804. YouTube: https://www.youtube.com/@MrSalah3. Facebook: https://www.facebook.com/salahuddin.muhammad.391. WhatsApp is the fastest channel. No email address is published yet.',
+    text: 'Email: salahsaifjalal@gmail.com. WhatsApp: +92 322 2820804 (https://wa.me/923222820804). LinkedIn: https://www.linkedin.com/in/salahuddin-muhammad. GitHub: https://github.com/salahnewgthub. YouTube: https://www.youtube.com/@MrSalah3. Facebook: https://www.facebook.com/salahuddin.muhammad.391. Salahuddin is based in Karachi, Pakistan. Email is the best channel for detailed briefs; WhatsApp suits a quick conversation. His CV can be downloaded from the contact section as a PDF or a Word file.',
+  },
+  {
+    title: 'CV and availability',
+    text: 'Salahuddin Muhammad is based in Karachi, Pakistan and is open to international freelance projects and remote AI developer roles. His CV is available as a PDF and a Word document from the contact section, and from the Download CV button in the hero. The CV covers his AI developer work since January 2025, his teaching background in Grades 9-12 since 2013, a Bachelor of Commerce from Islamia Arts and Commerce College (1999-2001), and an Anthropic AI Fluency Framework certificate issued August 2026.',
   },
 ];

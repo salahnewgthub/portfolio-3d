@@ -25,11 +25,11 @@ export const skillTiers = [
       },
       {
         category: 'AI engineering',
-        items: ['RAG', 'Prompt engineering', 'LLM integrations', 'Tool calling', 'AI agents'],
+        items: ['RAG', 'Prompt engineering', 'LLM integrations', 'Gemini API', 'Tool calling', 'MCP', 'AI agents'],
       },
       {
         category: 'Backend & tooling',
-        items: ['Node.js', 'REST APIs', 'Vercel Functions', 'Git', 'GitHub'],
+        items: ['Node.js', 'REST APIs', 'Vercel Functions', 'Vite', 'Git', 'GitHub'],
       },
     ],
   },
@@ -44,11 +44,11 @@ export const skillTiers = [
       },
       {
         category: 'Data',
-        items: ['SQL', 'SQLite', 'BM25 retrieval', 'Data modelling'],
+        items: ['Python', 'SQL', 'SQLite', 'BM25 retrieval', 'Data modelling'],
       },
       {
         category: 'AI development tools',
-        items: ['Claude Code', 'OpenAI Codex', 'Vercel'],
+        items: ['Claude Code', 'Claude CLI', 'OpenAI Codex', 'Vercel', 'Docusaurus', 'Discord integration', 'WSL'],
       },
     ],
   },

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import useReducedMotion from '../hooks/useReducedMotion';
+import { cvLinks } from '../data/site';
 
 const HeroContent = () => {
   const container = useRef(null);
@@ -55,6 +56,9 @@ const HeroContent = () => {
       <div className="cta-row">
         <a className="primary-button" href="#projects">
           Explore My Projects
+        </a>
+        <a className="secondary-button" href={cvLinks[0].href} download>
+          Download CV
         </a>
         <a className="secondary-button" href="#contact">
           Let&apos;s Work Together
