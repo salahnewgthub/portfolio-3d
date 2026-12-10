@@ -6,27 +6,14 @@ import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
 import RagAssistant from './components/RagAssistant';
 import ContactSection from './components/ContactSection';
-import './index.css';
+import Reveal from './components/ui/Reveal';
+import SectionHeader from './components/ui/SectionHeader';
+import useReducedMotion from './hooks/useReducedMotion';
+import { services } from './data/services';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import gsap from 'gsap';
 
 const HeroScene = lazy(() => import('./components/HeroScene'));
-
-const services = [
-  {
-    title: 'AI agents and intelligent systems',
-    description:
-      'Purpose-built assistants and agent workflows that connect language models to useful tools, with clear boundaries and human review.',
-  },
-  {
-    title: 'Workflow automation',
-    description:
-      'Practical automations that reduce repetitive work, connect existing processes, and make outcomes easier to verify.',
-  },
-  {
-    title: 'Creative web development',
-    description:
-      'Responsive, accessible web experiences with thoughtful motion and 3D used to support the story—not distract from it.',
-  },
-];
 
 const ScenePlaceholder = () => (
   <div className="scene-shell" role="img" aria-label="Abstract AI workflow illustration">
@@ -39,19 +26,8 @@ const ScenePlaceholder = () => (
 );
 
 function DeferredHeroScene() {
-  const [reducedMotion, setReducedMotion] = useState(() => (
-    typeof window !== 'undefined'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ));
+  const reducedMotion = useReducedMotion();
   const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = () => setReducedMotion(mediaQuery.matches);
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -79,7 +55,84 @@ function DeferredHeroScene() {
   );
 }
 
+const philosophy = [
+  {
+    number: '01',
+    title: 'Automate the repetitive',
+    body: 'I focus on turning manual work into reliable workflow systems that save time, reduce friction, and create room for better decisions.',
+  },
+  {
+    number: '02',
+    title: 'Design for real outcomes',
+    body: 'Every system I build is meant to solve a concrete problem: better learning, faster execution, clearer knowledge, or smarter digital operations.',
+  },
+  {
+    number: '03',
+    title: 'Keep humans in the loop',
+    body: 'Human judgment remains essential. I design agentic systems that assist, verify, and report clearly rather than replace thoughtful decision-making.',
+  },
+];
+
+const journey = [
+  {
+    year: '2023',
+    title: 'Education as a starting point',
+    body: 'My background in teaching shaped how I approach complexity, communication, and meaningful problem-solving.',
+  },
+  {
+    year: '2024',
+    title: 'AI and automation exploration',
+    body: 'I began building practical AI workflows, agents, and knowledge systems centered on useful human outcomes.',
+  },
+  {
+    year: 'Now',
+    title: 'Creative product engineering',
+    body: 'I combine AI systems thinking, immersive frontend work, and thoughtful product design to build experiences that feel premium and useful.',
+  },
+];
+
 function App() {
+  // A shared deep link (/#contact) must land on the section even though the
+  // sections below the fold are rendered after the browser's own hash jump.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash || hash.length < 2) {
+      return;
+    }
+
+    const target = document.querySelector(hash);
+    if (!target) {
+      return;
+    }
+
+    let second = 0;
+    const frame = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+
+      // The reveals were measured at the top of the page, so their triggers
+      // still believe this section is below the fold. Re-evaluate, then make
+      // sure anything already on screen is actually visible rather than
+      // waiting for a scroll event that may never come.
+      second = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+
+        const inView = [...document.querySelectorAll('[data-reveal]')].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          return rect.top < window.innerHeight && rect.bottom > 0;
+        });
+
+        if (inView.length > 0) {
+          gsap.set(inView, { opacity: 1, y: 0 });
+        }
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(second);
+    };
+  }, []);
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -97,95 +150,64 @@ function App() {
         </section>
 
         <AboutSection />
+
         <section id="services" className="section services-section">
-          <div className="section-intro">
-            <p className="section-kicker">SERVICES</p>
-            <h2>Thoughtful technology for real workflows and people.</h2>
-          </div>
+          <SectionHeader
+            kicker="SERVICES"
+            title="Thoughtful technology for real workflows and people."
+            lead="Each service states the problem it solves and the deliverable you can expect."
+          />
 
           <div className="services-grid">
             {services.map((service, index) => (
-              <article key={service.title} className="service-card">
+              <Reveal as="article" className="service-card" key={service.title} data-reveal>
                 <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
+                <p className="service-problem">{service.problem}</p>
+                <p className="service-deliverable">
+                  <span>Deliverable</span>
+                  {service.deliverable}
+                </p>
+              </Reveal>
             ))}
           </div>
         </section>
+
         <SkillsSection />
         <ProjectsSection />
         <RagAssistant />
 
         <section id="philosophy" className="section philosophy-section">
-          <div className="section-intro">
-            <p className="section-kicker">PHILOSOPHY</p>
-            <h2>I don’t just use AI. I build systems that put AI to work.</h2>
-          </div>
+          <SectionHeader
+            kicker="PHILOSOPHY"
+            title="I don't just use AI. I build systems that put AI to work."
+          />
 
           <div className="philosophy-grid">
-            <article className="philosophy-card">
-              <span className="card-number">01</span>
-              <h3>Automate the repetitive</h3>
-              <p>
-                I focus on turning manual work into reliable workflow systems that save time,
-                reduce friction, and create room for better decisions.
-              </p>
-            </article>
-
-            <article className="philosophy-card">
-              <span className="card-number">02</span>
-              <h3>Design for real outcomes</h3>
-              <p>
-                Every system I build is meant to solve a concrete problem: better learning,
-                faster execution, clearer knowledge, or smarter digital operations.
-              </p>
-            </article>
-
-            <article className="philosophy-card">
-              <span className="card-number">03</span>
-              <h3>Keep humans in the loop</h3>
-              <p>
-                Human judgment remains essential. I design agentic systems that assist,
-                verify, and report clearly rather than replace thoughtful decision-making.
-              </p>
-            </article>
+            {philosophy.map((item) => (
+              <Reveal as="article" className="philosophy-card" key={item.number} data-reveal>
+                <span className="card-number">{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 
         <section id="journey" className="section journey-section">
-          <div className="section-intro">
-            <p className="section-kicker">JOURNEY</p>
-            <h2>Learning by building, testing, and improving real systems.</h2>
-          </div>
+          <SectionHeader
+            kicker="JOURNEY"
+            title="Learning by building, testing, and improving real systems."
+          />
 
           <div className="journey-grid">
-            <article className="journey-item">
-              <span className="journey-year">2023</span>
-              <h3>Education as a starting point</h3>
-              <p>
-                My background in teaching shaped how I approach complexity,
-                communication, and meaningful problem-solving.
-              </p>
-            </article>
-
-            <article className="journey-item">
-              <span className="journey-year">2024</span>
-              <h3>AI and automation exploration</h3>
-              <p>
-                I began building practical AI workflows, agents, and knowledge systems
-                centered on useful human outcomes.
-              </p>
-            </article>
-
-            <article className="journey-item">
-              <span className="journey-year">Now</span>
-              <h3>Creative product engineering</h3>
-              <p>
-                I combine AI systems thinking, immersive frontend work, and thoughtful
-                product design to build experiences that feel premium and useful.
-              </p>
-            </article>
+            {journey.map((item) => (
+              <Reveal as="article" className="journey-item" key={item.year} data-reveal>
+                <span className="journey-year">{item.year}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 

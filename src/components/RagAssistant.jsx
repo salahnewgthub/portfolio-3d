@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Send, Sparkles } from 'lucide-react';
+import useReducedMotion from '../hooks/useReducedMotion';
 import './RagAssistant.css';
 
 const starterMessage = {
@@ -20,13 +21,14 @@ const RagAssistant = () => {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const messagesContainerRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     messagesContainerRef.current?.scrollTo({
       top: messagesContainerRef.current.scrollHeight,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: reducedMotion ? 'instant' : 'smooth',
     });
-  }, [messages, pending]);
+  }, [messages, pending, reducedMotion]);
 
   const askQuestion = async (rawQuestion) => {
     const question = rawQuestion.trim();

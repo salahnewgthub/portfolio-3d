@@ -1,67 +1,49 @@
-const socialLinks = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/salahnewgthub',
-    short: 'GH',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/salahuddin-muhammad',
-    short: 'IN',
-  },
-  {
-    label: 'YouTube',
-    href: 'https://www.youtube.com/@MrSalah3',
-    short: 'YT',
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/salahuddin.muhammad.391',
-    short: 'FB',
-  },
-  {
-    label: 'WhatsApp',
-    href: 'https://wa.me/923222820804',
-    short: 'WA',
-  },
-];
+import { socialLinks, primaryContact, secondaryContact, profile } from '../data/site';
+import Reveal from './ui/Reveal';
+import SectionHeader from './ui/SectionHeader';
 
 const ContactSection = () => {
   return (
     <section id="contact" className="section contact-section">
-      <div className="section-intro">
-        <p className="section-kicker">CONTACT</p>
-        <h2>HAVE AN IDEA? LET&apos;S BUILD SOMETHING INTELLIGENT.</h2>
-      </div>
+      <SectionHeader
+        kicker="CONTACT"
+        title="Have an idea? Let's build something intelligent."
+        lead={profile.availability}
+      />
 
       <div className="contact-wrapper">
         <div className="contact-copy">
           <p>
-            I’m open to freelance work, collaborative product builds, and remote opportunities
-            involving AI, automation, and immersive web experiences.
+            The fastest way to reach me is WhatsApp. For a longer conversation,
+            LinkedIn works well. Both are checked regularly.
           </p>
 
           <div className="cta-row contact-cta-row">
             <a
               className="primary-button"
-              href="https://wa.me/923222820804?text=Hi%20Salahuddin%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              href={primaryContact.href}
               target="_blank"
               rel="noreferrer noopener"
             >
-              Hire Me
+              {primaryContact.label}
             </a>
             <a
               className="secondary-button"
-              href="https://www.linkedin.com/in/salahuddin-muhammad"
+              href={secondaryContact.href}
               target="_blank"
               rel="noreferrer noopener"
             >
-              Let&apos;s Discuss Your Project
+              {secondaryContact.label}
             </a>
           </div>
+
+          <p className="contact-note">
+            An email address is not listed yet. WhatsApp and LinkedIn are the
+            confirmed channels.
+          </p>
         </div>
 
-        <div className="contact-links" aria-label="Social media links">
+        <Reveal as="div" className="contact-links" aria-label="Social media links" data-reveal>
           {socialLinks.map(({ label, href, short }) => (
             <a
               key={label}
@@ -69,13 +51,13 @@ const ContactSection = () => {
               href={href}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label={label}
+              aria-label={`Salahuddin Muhammad on ${label}`}
             >
-              <span className="social-link-mark">{short}</span>
+              <span className="social-link-mark" aria-hidden="true">{short}</span>
               <span>{label}</span>
             </a>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

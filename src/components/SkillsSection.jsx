@@ -1,58 +1,38 @@
-const skillGroups = [
-  {
-    category: 'Frontend Development',
-    items: ['JavaScript', 'React', 'Next.js', 'HTML', 'CSS', 'Responsive UI Design'],
-  },
-  {
-    category: 'Creative Development',
-    items: ['Three.js', 'React Three Fiber', 'GSAP', 'WebGL', '3D Graphics', 'Interactive Animation'],
-  },
-  {
-    category: 'AI Development',
-    items: ['AI Agents', 'Agentic Workflows', 'LLM Integrations', 'RAG', 'Prompt Engineering', 'Tool Calling', 'AI Automation'],
-  },
-  {
-    category: 'Backend & Data',
-    items: ['Node.js', 'REST APIs', 'SQL', 'SQLite', 'PostgreSQL'],
-  },
-  {
-    category: 'Developer Workflow',
-    items: ['Git', 'GitHub', 'Claude Code', 'OpenAI Codex', 'Vercel'],
-  },
-];
-
-const growthAreas = ['Knowledge systems', 'AI product strategy', 'Human-in-the-loop automation', 'Prompt evaluation'];
+import { skillTiers } from '../data/skills';
+import Reveal from './ui/Reveal';
+import SectionHeader from './ui/SectionHeader';
 
 const SkillsSection = () => {
   return (
     <section id="skills" className="section skills-section">
-      <div className="section-intro">
-        <p className="section-kicker">SKILLS</p>
-        <h2>A practical stack for building useful AI and digital experiences.</h2>
-      </div>
+      <SectionHeader
+        kicker="SKILLS"
+        title="A practical stack, tiered by what I can actually show."
+        lead="Grouped by evidence rather than by ambition. Anything still being learned is listed as such."
+      />
 
-      <div className="skills-grid">
-        {skillGroups.map((group) => (
-          <article key={group.category} className="skill-card">
-            <h3>{group.category}</h3>
-            <ul className="skill-list">
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
+      <div className="skill-tiers">
+        {skillTiers.map((tier) => (
+          <Reveal as="div" className={`skill-tier skill-tier--${tier.id}`} key={tier.id} data-reveal>
+            <div className="skill-tier-head">
+              <h3>{tier.label}</h3>
+              <p>{tier.note}</p>
+            </div>
+
+            <div className="skills-grid">
+              {tier.groups.map((group) => (
+                <article key={group.category} className="skill-card">
+                  <h4>{group.category}</h4>
+                  <ul className="skill-list">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
               ))}
-            </ul>
-          </article>
+            </div>
+          </Reveal>
         ))}
-      </div>
-
-      <div className="skill-footer">
-        <p className="skill-footer-label">Currently developing</p>
-        <div className="skill-tags">
-          {growthAreas.map((area) => (
-            <span key={area} className="skill-tag">
-              {area}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );

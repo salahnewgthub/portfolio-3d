@@ -1,80 +1,72 @@
-const githubProfileUrl = 'https://github.com/salahnewgthub';
+import { ArrowUpRight, ExternalLink, PlayCircle } from 'lucide-react';
+import { projects } from '../data/projects';
+import Reveal from './ui/Reveal';
+import SectionHeader from './ui/SectionHeader';
 
-const projects = [
-  {
-    title: 'AI Teacher Copilot',
-    status: 'In Progress',
-    tag: 'Education + AI',
-    summary:
-      'A practical AI-powered education platform intended to support lesson planning, assessment generation, and teacher productivity workflows.',
-    bullets: [
-      'Curriculum-aware lesson planning assistance',
-      'Assessment generation and review workflows',
-      'Teacher productivity and student support',
-    ],
-    stack: ['Next.js', 'AI Agents', 'RAG', 'PostgreSQL'],
-  },
-  {
-    title: 'Autonomous AI Digital Employee',
-    status: 'Prototype',
-    tag: 'Agentic Systems',
-    summary:
-      'A concept-focused system exploring how an AI agent can be delegated bounded tasks, execute them with connected tools, and return verified results.',
-    bullets: [
-      'Task delegation and workflow planning',
-      'Tool use with human verification loops',
-      'Remote action execution and reporting',
-    ],
-    stack: ['AI Agents', 'Automation', 'Tool Calling', 'Verification'],
-  },
-  {
-    title: 'Portfolio RAG Assistant',
-    status: 'Live',
-    tag: 'Portfolio Retrieval + RAG',
-    summary:
-      'A portfolio-grounded assistant that retrieves relevant details and uses Gemini to generate concise, sourced answers.',
-    bullets: [
-      'Ranked retrieval over curated portfolio knowledge',
-      'Answers grounded in curated portfolio content',
-      'Source labels and server-side API key handling',
-    ],
-    stack: ['Gemini Flash-Lite', 'BM25 Retrieval', 'Vercel Functions', 'RAG'],
-  },
-  {
-    title: 'Creative 3D Web Experience',
-    status: 'Completed',
-    tag: 'Interactive Frontend',
-    summary:
-      'A premium interactive web experience built with React, Three.js, and GSAP to communicate creative capability and technical polish.',
-    bullets: [
-      'Immersive 3D visual storytelling',
-      'Responsive layout and motion design',
-      'Performance-aware creative development',
-    ],
-    stack: ['React', 'Three.js', 'GSAP', 'WebGL'],
-  },
-];
+const statusClass = (status) => `status-pill status-pill--${status.toLowerCase().replace(/\s+/g, '-')}`;
+
+/**
+ * Evidence panel. Deliberately honest: no fabricated screenshots. Projects with
+ * no public build show a labelled architecture sketch instead.
+ */
+const Evidence = ({ project }) => {
+  if (project.evidence === 'live') {
+    return (
+      <div className="project-evidence project-evidence--live">
+        <PlayCircle size={18} aria-hidden="true" />
+        <span>{project.evidenceNote}</span>
+        <a href={project.demo} className="evidence-link">Jump to the assistant</a>
+      </div>
+    );
+  }
+
+  const isAgent = project.id === 'digital-employee';
+  const steps = isAgent
+    ? ['Delegate task', 'Agent plans', 'Tools execute', 'Human verifies']
+    : ['Curriculum data', 'Planning agent', 'Draft output', 'Teacher review'];
+
+  return (
+    <figure className="project-evidence project-evidence--diagram">
+      <div className="diagram-flow" aria-hidden="true">
+        {steps.map((step, index) => (
+          <div className="diagram-node" key={step}>
+            <span className="diagram-index">{String(index + 1).padStart(2, '0')}</span>
+            <span>{step}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>{project.evidenceNote}</figcaption>
+    </figure>
+  );
+};
 
 const ProjectsSection = () => {
   return (
     <section id="projects" className="section projects-section">
-      <div className="section-intro">
-        <p className="section-kicker">FEATURED PROJECTS</p>
-        <h2>Building systems that are useful, verifiable, and thoughtfully designed.</h2>
-      </div>
+      <SectionHeader
+        kicker="FEATURED PROJECTS"
+        title="Building systems that are useful, verifiable, and thoughtfully designed."
+        lead="Each project below states the problem, the role, and what was actually built. Status labels reflect real progress."
+      />
 
       <div className="projects-grid">
         {projects.map((project) => (
-          <article key={project.title} className="project-card">
+          <Reveal as="article" className="project-card" key={project.id} data-reveal>
             <div className="project-header">
               <span className="project-tag">{project.tag}</span>
-              <span className={`status-pill status-pill--${project.status.toLowerCase().replace(/\s+/g, '-')}`}>
-                {project.status}
-              </span>
+              <span className={statusClass(project.status)}>{project.status}</span>
             </div>
 
             <h3>{project.title}</h3>
-            <p className="project-summary">{project.summary}</p>
+
+            <dl className="project-detail">
+              <dt>Problem</dt>
+              <dd>{project.problem}</dd>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+              <dt>What I built</dt>
+              <dd>{project.built}</dd>
+            </dl>
 
             <ul className="project-bullets">
               {project.bullets.map((bullet) => (
@@ -82,16 +74,34 @@ const ProjectsSection = () => {
               ))}
             </ul>
 
-            <div className="project-stack" aria-label="Project stack">
+            <Evidence project={project} />
+
+            <div className="project-stack" aria-label={`${project.title} technology stack`}>
               {project.stack.map((item) => (
                 <span key={item}>{item}</span>
               ))}
             </div>
 
-            <a className="text-link" href={githubProfileUrl} target="_blank" rel="noreferrer noopener">
-              View project
-            </a>
-          </article>
+            <div className="project-actions">
+              {project.repo ? (
+                <a
+                  className="text-link"
+                  href={project.repo}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`View the ${project.title} source on GitHub`}
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  Source
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="text-link text-link--muted" aria-label={`No public repository for ${project.title} yet`}>
+                  Repository not public yet
+                </span>
+              )}
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>

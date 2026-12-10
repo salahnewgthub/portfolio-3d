@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import useReducedMotion from '../hooks/useReducedMotion';
 
 const HeroContent = () => {
   const container = useRef(null);
-  const reducedMotion = typeof window !== 'undefined'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = useReducedMotion();
 
   useGSAP(() => {
     if (!container.current || reducedMotion) {
