@@ -1083,6 +1083,40 @@ section[id] {
   }
 }
 
+/* On a 375px phone the hero headline ran to six lines and pushed the call to
+   action below the fold. Tighten the type and the surrounding rhythm so the
+   headline, tagline and at least the first button are visible on load. */
+@media (max-width: 720px) {
+  .hero-content h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    line-height: 1.06;
+  }
+
+  .hero-content {
+    gap: 0.7rem;
+  }
+
+  .hero-content p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .hero-tagline,
+  .hero-content .tagline {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .cta-row {
+    gap: 0.5rem;
+  }
+
+  .cta-row a {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+}
+
 @media (max-width: 1200px) {
   .skills-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
