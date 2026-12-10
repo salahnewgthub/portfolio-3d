@@ -21,19 +21,28 @@ export const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/salahuddin.muhammad.391', short: 'FB' },
 ];
 
+/**
+ * Primary contact opens Gmail compose in a new tab.
+ *
+ * A bare mailto: link silently does nothing on a machine with no default mail
+ * handler registered, which is the common case on Windows and on locked-down
+ * work laptops. Gmail compose works for anyone with a Google account and needs
+ * no local configuration. The mailto: link is kept on the email detail row for
+ * anyone who does have a client set up.
+ */
 export const primaryContact = {
   label: 'Email me',
-  href: 'mailto:salahsaifjalal@gmail.com?subject=Project%20enquiry',
+  href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent('Project enquiry')}`,
+};
+
+export const mailtoContact = {
+  label: profile.email,
+  href: `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`,
 };
 
 export const secondaryContact = {
   label: 'Message me on WhatsApp',
   href: 'https://wa.me/923222820804?text=Hi%20Salahuddin%2C%20I%27d%20like%20to%20discuss%20a%20project.',
-};
-
-export const tertiaryContact = {
-  label: 'Connect on LinkedIn',
-  href: 'https://www.linkedin.com/in/salahuddin-muhammad',
 };
 
 /** CV downloads. Both files ship in /public/cv. */

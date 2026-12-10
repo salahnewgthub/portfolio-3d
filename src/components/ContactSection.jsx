@@ -1,8 +1,8 @@
 import {
   socialLinks,
   primaryContact,
+  mailtoContact,
   secondaryContact,
-  tertiaryContact,
   cvLinks,
   profile,
 } from '../data/site';
@@ -26,7 +26,12 @@ const ContactSection = () => {
           </p>
 
           <div className="cta-row contact-cta-row">
-            <a className="primary-button" href={primaryContact.href}>
+            <a
+              className="primary-button"
+              href={primaryContact.href}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               {primaryContact.label}
             </a>
             <a
@@ -40,7 +45,7 @@ const ContactSection = () => {
           </div>
 
           <div className="contact-details">
-            <a className="contact-detail" href={`mailto:${profile.email}`}>
+            <a className="contact-detail" href={mailtoContact.href}>
               <span className="contact-detail-label">Email</span>
               <span>{profile.email}</span>
             </a>
@@ -99,16 +104,6 @@ const ContactSection = () => {
           >
             <span className="social-link-mark" aria-hidden="true">CV</span>
             <span>Download CV</span>
-          </a>
-          <a
-            className="social-link"
-            href={tertiaryContact.href}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="Connect with Salahuddin Muhammad on LinkedIn"
-          >
-            <span className="social-link-mark" aria-hidden="true">IN</span>
-            <span>LinkedIn</span>
           </a>
         </Reveal>
       </div>
