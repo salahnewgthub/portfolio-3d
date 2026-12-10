@@ -10,8 +10,6 @@ import Reveal from './components/ui/Reveal';
 import SectionHeader from './components/ui/SectionHeader';
 import useReducedMotion from './hooks/useReducedMotion';
 import { services } from './data/services';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import gsap from 'gsap';
 
 const HeroScene = lazy(() => import('./components/HeroScene'));
 
@@ -93,44 +91,25 @@ const journey = [
 
 function App() {
   // A shared deep link (/#contact) must land on the section even though the
-  // sections below the fold are rendered after the browser's own hash jump.
+  // sections below the fold mount after the browser's own hash jump. Reveal is
+  // IntersectionObserver-driven, so it shows whatever is on screen once the
+  // jump has happened; no manual opacity forcing is needed here.
   useEffect(() => {
     const { hash } = window.location;
     if (!hash || hash.length < 2) {
-      return;
+      return undefined;
     }
 
     const target = document.querySelector(hash);
     if (!target) {
-      return;
+      return undefined;
     }
 
-    let second = 0;
     const frame = window.requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: 'auto', block: 'start' });
-
-      // The reveals were measured at the top of the page, so their triggers
-      // still believe this section is below the fold. Re-evaluate, then make
-      // sure anything already on screen is actually visible rather than
-      // waiting for a scroll event that may never come.
-      second = window.requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-
-        const inView = [...document.querySelectorAll('[data-reveal]')].filter((el) => {
-          const rect = el.getBoundingClientRect();
-          return rect.top < window.innerHeight && rect.bottom > 0;
-        });
-
-        if (inView.length > 0) {
-          gsap.set(inView, { opacity: 1, y: 0 });
-        }
-      });
     });
 
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.cancelAnimationFrame(second);
-    };
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   return (
