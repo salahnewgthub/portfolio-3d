@@ -6,6 +6,10 @@
  * than falling back to the GitHub profile.
  *
  * status values: 'Live' | 'Completed' | 'Prototype' | 'In Progress'
+ *
+ * `image` is a real screenshot of the running application, only ever added
+ * where one can actually be captured. Projects without one render their
+ * labelled diagram instead.
  */
 export const projects = [
   {
@@ -71,6 +75,11 @@ export const projects = [
     stack: ['React', 'Three.js', 'GSAP', 'Vercel Functions', 'Gemini', 'BM25'],
     repo: 'https://github.com/salahnewgthub/portfolio-3d',
     demo: '#assistant',
+    image: '/projects/portfolio-hero.webp',
+    imageAlt:
+      'Screenshot of this portfolio: the dark hero section with the headline, role badge, three call-to-action buttons and the live 3D scene.',
+    imageWidth: 1200,
+    imageHeight: 750,
     evidence: 'live',
     evidenceNote:
       'The assistant below is the working implementation. Ask it a question.',

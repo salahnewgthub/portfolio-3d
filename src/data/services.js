@@ -39,6 +39,13 @@ export const services = [
       'An education-focused tool built with an understanding of classroom workflow, with teacher review kept in the loop.',
   },
   {
+    title: 'React & frontend development',
+    problem:
+      'An interface has outgrown static markup, and the team needs components that can be reused, tested, and maintained rather than pages rebuilt by hand.',
+    deliverable:
+      'A responsive React interface built with Vite, split into reusable components with clear boundaries, modern JavaScript, and an architecture the next developer can follow.',
+  },
+  {
     title: 'Creative web and 3D experiences',
     problem:
       'A technically strong product is being presented through a page that does not communicate its quality.',

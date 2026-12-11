@@ -59,6 +59,18 @@ const ProjectsSection = () => {
 
             <h3>{project.title}</h3>
 
+            {project.image ? (
+              <img
+                className="project-shot"
+                src={project.image}
+                alt={project.imageAlt}
+                width={project.imageWidth}
+                height={project.imageHeight}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
+
             <dl className="project-detail">
               <dt>Problem</dt>
               <dd>{project.problem}</dd>

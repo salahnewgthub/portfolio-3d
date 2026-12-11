@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local tooling and deployment configuration.
+# These describe this machine, not the project: editor auto-approve rules,
+# local MCP server paths, an agent proxy endpoint, and the Vercel project link.
+# They stay on disk so local tooling keeps working; they are not published.
+.claude/settings.json
+.vscode/settings.json
+.perch/mcp.json
+.mcp.json
+.vercel/project.json

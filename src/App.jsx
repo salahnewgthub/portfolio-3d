@@ -8,7 +8,7 @@ import RagAssistant from './components/RagAssistant';
 import ContactSection from './components/ContactSection';
 import Reveal from './components/ui/Reveal';
 import SectionHeader from './components/ui/SectionHeader';
-import useReducedMotion from './hooks/useReducedMotion';
+import useHeroSceneAllowed from './hooks/useHeroSceneAllowed';
 import { services } from './data/services';
 
 const HeroScene = lazy(() => import('./components/HeroScene'));
@@ -24,11 +24,14 @@ const ScenePlaceholder = () => (
 );
 
 function DeferredHeroScene() {
-  const reducedMotion = useReducedMotion();
+  const sceneAllowed = useHeroSceneAllowed();
   const [ready, setReady] = useState(false);
 
+  // Only ever schedule the dynamic import when the gate is open. On a phone,
+  // with reduced motion, or under Save-Data this effect never runs, so the
+  // HeroScene chunk is never requested at all.
   useEffect(() => {
-    if (reducedMotion) {
+    if (!sceneAllowed) {
       return undefined;
     }
 
@@ -40,9 +43,11 @@ function DeferredHeroScene() {
 
     const timeoutId = window.setTimeout(startScene, 350);
     return () => window.clearTimeout(timeoutId);
-  }, [reducedMotion]);
+  }, [sceneAllowed]);
 
-  if (reducedMotion || !ready) {
+  // Dropping below the breakpoint tears the canvas down and returns to the
+  // static panel, which occupies the same box, so nothing shifts.
+  if (!sceneAllowed || !ready) {
     return <ScenePlaceholder />;
   }
 
