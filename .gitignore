@@ -1,3 +1,34 @@
-﻿node_modules/\n.vercel\n
-.vercel
-.env*
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local tooling and deployment configuration.
+# These describe this machine, not the project: editor auto-approve rules,
+# local MCP server paths, an agent proxy endpoint, and the Vercel project link.
+# They stay on disk so local tooling keeps working; they are not published.
+.claude/settings.json
+.vscode/settings.json
+.perch/mcp.json
+.mcp.json
+.vercel/project.json
