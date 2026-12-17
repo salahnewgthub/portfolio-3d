@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Send, Sparkles } from 'lucide-react';
 import useReducedMotion from '../hooks/useReducedMotion';
+import AssistantMarkdown from './AssistantMarkdown';
 import './RagAssistant.css';
 
 const starterMessage = {
@@ -162,7 +163,9 @@ const RagAssistant = () => {
                 key={`${message.role}-${index}`}
                 className={`rag-message rag-message--${message.role}`}
               >
-                <p>{message.content}</p>
+                {message.role === 'assistant'
+                  ? <AssistantMarkdown content={message.content} />
+                  : <p>{message.content}</p>}
                 {message.sources?.length > 0 && (
                   <div className="rag-sources" aria-label="Answer sources">
                     <span>Sources</span>

@@ -310,3 +310,131 @@
     animation: none;
   }
 }
+
+/* ---------- Rich text rendering for assistant answers ---------- */
+
+/* The message bubble uses pre-wrap so plain user text keeps its newlines.
+   Rendered answers emit real block elements instead, so pre-wrap would
+   double every line break. */
+.rag-rich {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rag-rich > *:first-child {
+  margin-top: 0;
+}
+
+.rag-rich > *:last-child {
+  margin-bottom: 0;
+}
+
+.rag-rich > * + * {
+  margin-top: 0.6rem;
+}
+
+.rag-rich p {
+  margin: 0;
+}
+
+.rag-rich strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rag-rich em {
+  font-style: italic;
+}
+
+.rag-rich ol,
+.rag-rich ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.rag-rich ol {
+  list-style: decimal;
+}
+
+.rag-rich ul {
+  list-style: disc;
+}
+
+.rag-rich li {
+  padding-left: 0.15rem;
+}
+
+.rag-rich li::marker {
+  color: var(--primary);
+  font-size: 0.92em;
+}
+
+.rag-rich h3,
+.rag-rich h4,
+.rag-rich h5,
+.rag-rich h6 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.rag-rich a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.rag-rich a:hover {
+  color: var(--secondary);
+}
+
+.rag-rich a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.rag-rich code {
+  padding: 0.1rem 0.32rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: rgba(7, 11, 20, 0.6);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.rag-rich pre {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: rgba(7, 11, 20, 0.72);
+  overflow-x: auto;
+}
+
+.rag-rich pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.82em;
+}
+
+/* Long answers stay readable and scrollable on small screens: the bubble
+   keeps its max width, lists wrap, and links break rather than overflow. */
+@media (max-width: 560px) {
+  .rag-rich ol,
+  .rag-rich ul {
+    padding-left: 1.15rem;
+  }
+
+  .rag-rich a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
